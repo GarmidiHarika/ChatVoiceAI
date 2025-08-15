@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Assistant</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-robot text-primary me-2"></i>
+                    <h4 class="mb-0">AI Assistant</h4>
+                </div>
+                <div class="header-controls">
+                    <!-- Status Indicator -->
+                    <span class="status-indicator me-3" id="statusIndicator"></span>
+                    <span class="small text-muted" id="statusText">Ready</span>
+                </div>
+            </div>
+            
+            <!-- Settings Row -->
+            <div class="settings-row mt-3">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <select class="form-select form-select-sm" id="modelSelect" style="width: auto;">
+                            <option value="gemini">Gemini</option>
+                            <option value="groq">Groq</option>
+                        </select>
+                        
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="autoSpeak" checked>
+                            <label class="form-check-label small" for="autoSpeak">
+                                <i class="fas fa-volume-up me-1"></i>Auto-speak
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-message text-center py-5">
+                <i class="fas fa-robot fa-4x text-primary mb-3"></i>
+                <h3>Welcome to AI Assistant</h3>
+                <p class="text-muted">Ask me anything using text or voice!</p>
+            </div>
+        </div>
+
+        <!-- Chat Input Area -->
+        <div class="chat-input-container">
+            <!-- Speech Progress Bar -->
+            <div class="speech-progress-bar" id="speechProgressBar" style="display: none;">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <small class="text-muted" id="speechProgressText">Speaking...</small>
+                    <div class="speech-controls-inline" id="speechControlsInline">
+                        <button id="pauseButton2" class="btn btn-sm btn-warning me-1" disabled title="Pause speech">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button id="resumeButton2" class="btn btn-sm btn-success me-1" disabled title="Resume speech">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button id="stopButton2" class="btn btn-sm btn-danger" disabled title="Stop speech">
+                            <i class="fas fa-stop"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                         role="progressbar" id="speechProgress" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-group">
+                    <input type="text" class="form-control chat-input" id="textInput" 
+                           placeholder="Type your message or click the microphone to speak..." 
+                           onkeypress="handleEnterKey(event)">
+                    
+                    <button class="btn btn-primary voice-btn" id="voiceButton" title="Voice input">
+                        <i class="fas fa-microphone" id="voiceIcon"></i>
+                    </button>
+                    
+                    <button class="btn btn-primary send-btn" id="sendButton">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="action-buttons mt-2">
+                <button class="btn btn-sm btn-outline-secondary" id="clearButton">
+                    <i class="fas fa-trash me-1"></i>Clear Chat
+                </button>
+            </div>
+        </div>
+
+        <!-- Error Alert -->
+        <div class="alert alert-danger error-alert" id="errorAlert" style="display: none;">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <span id="errorMessage"></span>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Processing...</span>
+            </div>
+            <p class="mt-2">Processing your request...</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/voice-assistant.js') }}"></script>
+</body>
+</html>
